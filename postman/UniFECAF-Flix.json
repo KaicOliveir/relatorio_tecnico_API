@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "UniFECAF Flix",
+    "description": "Testes funcionais da API REST local. Resultados esperados conforme os 15 filmes cadastrados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Listar todos os filmes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filme"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Quantidade esperada: 15\", function () { const body = pm.response.json(); pm.expect(body.filmes).to.be.an(\"array\").with.lengthOf(15); pm.expect(body.quantidade).to.eql(15); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Buscar filme pelo ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filme/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Filme ID 1\", function () { const body = pm.response.json(); const filme = Array.isArray(body.filmes) ? body.filmes[0] : (body.filme || body); pm.expect(filme.id).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - ID inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filme/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - ID inválido",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filme/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Filtrar por nome",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=Matrix"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Quantidade esperada: 1\", function () { const body = pm.response.json(); pm.expect(body.filmes).to.be.an(\"array\").with.lengthOf(1); pm.expect(body.quantidade).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Filtrar por parte do nome",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=Inter"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Quantidade esperada: 1\", function () { const body = pm.response.json(); pm.expect(body.filmes).to.be.an(\"array\").with.lengthOf(1); pm.expect(body.quantidade).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Filtrar pela sinopse",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=astronautas"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Quantidade esperada: 2\", function () { const body = pm.response.json(); pm.expect(body.filmes).to.be.an(\"array\").with.lengthOf(2); pm.expect(body.quantidade).to.eql(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Filtrar sem parâmetro",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Filtrar sem resultados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=zzzzsemresultado"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+              "pm.test(\"Quantidade esperada: 0\", function () { const body = pm.response.json(); pm.expect(body.filmes).to.be.an(\"array\").with.lengthOf(0); pm.expect(body.quantidade).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 147b99cc-6991-4cf5-8a0f-9b1b56eb1fcd
+
+cloudResources:
+  collections:
+    ../postman/collections/UniFECAF Flix: 450cd80b-f9d3-4598-8e7f-9b5051872f74
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
